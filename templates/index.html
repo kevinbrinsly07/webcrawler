@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCrawler Excel Exporter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+        <h1 class="text-2xl font-bold text-center mb-6">WebCrawler Excel Exporter</h1>
+        <p class="text-gray-600 text-center mb-6">
+            Enter a URL to crawl the website and download the extracted data as an Excel file.
+        </p>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4 p-3 rounded {% if category == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <form id="crawlForm" action="/" method="post" class="space-y-4">
+            <div>
+                <label for="url" class="block text-sm font-medium text-gray-700">Website URL</label>
+                <input type="url" id="url" name="url" required 
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                       placeholder="https://example.com">
+            </div>
+            
+            <div>
+                <label for="max_pages" class="block text-sm font-medium text-gray-700">Max Pages to Crawl (1-50)</label>
+                <input type="number" id="max_pages" name="max_pages" min="1" max="50" value="20"
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            </div>
+            
+            <div>
+                <label for="max_depth" class="block text-sm font-medium text-gray-700">Max Depth</label>
+                <input type="number" id="max_depth" name="max_depth" min="1" max="10" value="3"
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            </div>
+            
+            <button type="submit" id="submitBtn"
+                    class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                Start Crawling
+            </button>
+        </form>
+        
+        <div id="loading" class="hidden mt-4 text-center">
+            <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            <p class="mt-2 text-gray-600">Processing... Please wait while we crawl the website.</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('crawlForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const loading = document.getElementById('loading');
+
+        form.addEventListener('submit', function(e) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Crawling...';
+            loading.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
